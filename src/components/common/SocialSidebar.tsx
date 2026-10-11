@@ -93,7 +93,7 @@ export function SocialSidebar() {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-label="Toggle contact links"
-            className="flex size-11 items-center justify-center rounded-full border border-border bg-accent text-accent-foreground shadow-lg transition-transform active:scale-95"
+            className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-gradient-to-tr from-[var(--gradient-start)] to-[var(--gradient-end)] text-white shadow-lg shadow-[rgba(102,126,234,0.35)] transition-all duration-300 hover:scale-105 active:scale-95"
           >
             {mobileOpen ? <X className="size-5" /> : <Phone className="size-5" />}
           </button>

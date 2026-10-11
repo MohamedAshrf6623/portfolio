@@ -77,9 +77,9 @@ export function PillNav() {
             className="focus-visible:ring-2 focus-visible:ring-accent outline-none"
           >
             {theme === 'dark' ? (
-              <Sun className="size-4" />
+              <Sun className="size-4 transition-transform duration-300 hover:rotate-45" />
             ) : (
-              <Moon className="size-4" />
+              <Moon className="size-4 transition-transform duration-300 hover:-rotate-12" />
             )}
           </button>
         </div>

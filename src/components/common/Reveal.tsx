@@ -17,7 +17,7 @@ export function Reveal({
   delay = 0,
   direction = 'up',
   duration = 700,
-  threshold = 0.15,
+  threshold = 0.08,
 }: RevealProps) {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -41,7 +41,7 @@ export function Reveal({
       },
       {
         threshold,
-        rootMargin: '0px 0px -40px 0px',
+        rootMargin: '0px 0px -20px 0px',
       }
     );
 
