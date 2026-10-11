@@ -54,7 +54,10 @@ export default function ProjectsPage() {
             className="group block w-full rounded-card border border-border bg-surface text-left overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl"
           >
             {/* Visual Header */}
-            <div className="relative aspect-[16/10] w-full bg-gradient-to-br from-surface to-background border-b border-border/60 flex items-center justify-center p-6">
+            <Link
+              href={`/projects/${project.slug}`}
+              className="relative aspect-[16/10] w-full bg-gradient-to-br from-surface to-background border-b border-border/60 flex items-center justify-center p-6 cursor-pointer block"
+            >
               <div className="size-14 rounded-2xl border border-border bg-surface flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-110">
                 {project.slug === 'nexus-engine' ? (
                   <Globe className="size-7 text-cyan-400" />
@@ -73,13 +76,15 @@ export default function ProjectsPage() {
                   {project.period}
                 </span>
               </div>
-            </div>
+            </Link>
 
             {/* Content Details */}
             <div className="flex flex-col gap-2 p-5 sm:p-6">
-              <h3 className="font-display text-xl tracking-wide text-foreground group-hover:text-foreground transition-colors">
-                {project.title}
-              </h3>
+              <Link href={`/projects/${project.slug}`} className="hover:opacity-85 transition-opacity">
+                <h3 className="font-display text-xl tracking-wide text-foreground">
+                  {project.title}
+                </h3>
+              </Link>
               <p className="line-clamp-3 text-xs sm:text-sm leading-6 text-muted">
                 {project.shortDescription}
               </p>

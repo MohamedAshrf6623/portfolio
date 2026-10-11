@@ -20,14 +20,6 @@ export function MobileDock() {
       <div className="dock-panel" role="toolbar" aria-label="Mobile Navigation Dock">
         <Link
           href="/"
-          className={`dock-item dock-static--logo ${isHome ? 'is-active' : ''}`}
-          aria-label="Home"
-        >
-          MA
-        </Link>
-
-        <Link
-          href="/"
           className={`dock-item ${isHome ? 'is-active' : ''}`}
           aria-label="Home"
         >
