@@ -1,56 +1,63 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Bebas_Neue, Oswald, Manrope } from 'next/font/google';
 import './globals.css';
-import { Header } from '@/components/common/Header';
+import { ThemeProvider } from '@/components/common/ThemeContext';
+import { PillNav } from '@/components/common/PillNav';
+import { MobileDock } from '@/components/common/MobileDock';
+import { SocialSidebar } from '@/components/common/SocialSidebar';
 import { Footer } from '@/components/common/Footer';
-import { ScrollProgressBar } from '@/components/common/ScrollProgressBar';
 import { PERSONAL_INFO, EDUCATION_DATA } from '@/data/profile';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const bebasNeue = Bebas_Neue({
+  weight: '400',
   subsets: ['latin'],
+  variable: '--font-bebas',
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const oswald = Oswald({
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
+  variable: '--font-oswald',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  weight: ['300', '400', '500', '600', '700', '800'],
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`,
-  description: `${PERSONAL_INFO.name} is a Computer Engineering candidate (${EDUCATION_DATA.institution}, GPA ${EDUCATION_DATA.gpa}, Rank ${EDUCATION_DATA.rank}) and Software Engineer specializing in backend architectures, distributed real-time platforms, search engines, and UNIX systems.`,
+  title: `${PERSONAL_INFO.shortName} — Software Engineer`,
+  description: `${PERSONAL_INFO.name} is a Software Engineer specializing in backend architectures, distributed real-time platforms, search engines, and UNIX systems.`,
   keywords: [
-    'Mohamed Ashraf Nashat',
     'Mohamed Ashraf',
     'Software Engineer',
     'Backend Engineer',
     'Full-Stack Developer',
-    'Systems Programming',
-    'Search Engine',
     'Next.js',
     'TypeScript',
+    'Node.js',
     'Python',
-    'C',
-    'PostgreSQL',
-    'Socket.io',
-    'Cairo Egypt',
-    'Computer Engineering',
+    'C++',
+    'Egypt',
   ],
   authors: [{ name: PERSONAL_INFO.name, url: PERSONAL_INFO.github }],
   creator: PERSONAL_INFO.name,
-  metadataBase: new URL('https://mohamed-ashraf.dev'),
+  metadataBase: new URL('https://mohamedashraf.me'),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://mohamed-ashraf.dev',
-    title: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.title}`,
-    description: `Software Engineer specializing in backend architecture, search systems, low-level UNIX programming, and real-time distributed platforms.`,
-    siteName: `${PERSONAL_INFO.name} Portfolio`,
+    title: `${PERSONAL_INFO.shortName} — Software Engineer`,
+    description: 'Software Engineer building distributed systems, real-time architectures, and modern web products.',
+    siteName: `${PERSONAL_INFO.shortName} Portfolio`,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.title}`,
-    description: `Software Engineer specializing in backend architecture, search systems, and real-time distributed platforms.`,
+    title: `${PERSONAL_INFO.shortName} — Software Engineer`,
+    description: 'Software Engineer building distributed systems, real-time architectures, and modern web products.',
   },
   robots: {
     index: true,
@@ -66,13 +73,26 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${bebasNeue.variable} ${oswald.variable} ${manrope.variable} dark h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-[#090b10] text-zinc-100 selection:bg-cyan-500 selection:text-black">
-        <ScrollProgressBar />
-        <Header />
-        {children}
-        <Footer />
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <ThemeProvider>
+          <PillNav />
+          <SocialSidebar />
+          <div className="flex-1 w-full flex flex-col">
+            {children}
+          </div>
+          <MobileDock />
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

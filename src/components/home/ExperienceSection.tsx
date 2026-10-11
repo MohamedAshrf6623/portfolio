@@ -1,115 +1,157 @@
+'use client';
+
 import React from 'react';
-import { SectionHeading } from '@/components/common/SectionHeading';
-import { TRAINING_EXPERIENCE, TECHNICAL_ACTIVITIES } from '@/data/profile';
-import { GraduationCap, Users, Trophy, Terminal } from 'lucide-react';
-import { Reveal } from '@/components/common/Reveal';
+import { ExternalLink, MapPin, Building } from 'lucide-react';
+import { TECHNICAL_ACTIVITIES, TRAINING_EXPERIENCE } from '@/data/profile';
+
+interface ExperienceItem {
+  role: string;
+  organization: string;
+  organizationUrl?: string;
+  location: string;
+  type: string;
+  period: string;
+  isActive?: boolean;
+  description: string;
+  bullets: string[];
+}
+
+const EXPERIENCES: ExperienceItem[] = [
+  {
+    role: 'Competitive Programmer & Algorithmic Specialist',
+    organization: 'ICPC Suez Canal Community',
+    organizationUrl: 'https://icpc.global/',
+    location: 'Ismailia, Egypt',
+    type: 'Community',
+    period: '2023 — Present',
+    isActive: true,
+    description: 'Active competitor solving complex algorithmic challenges, data structure optimization, and competitive programming problems.',
+    bullets: [
+      'Top 5th class rank in Computer Engineering cohort at Suez Canal University',
+      'Advanced implementation of Dynamic Programming, Graph Theory, and Tree traversal algorithms',
+      'Optimization for strict time and memory complexity limits under competitive constraints',
+      'Continuous problem solving across Codeforces, LeetCode, and regional ICPC contests',
+    ],
+  },
+  {
+    role: 'Backend Engineering Trainee',
+    organization: 'Information Technology Institute (ITI)',
+    organizationUrl: 'https://iti.gov.eg/',
+    location: 'Ismailia / Remote',
+    type: 'Summer Intensive',
+    period: 'Summer 2024',
+    isActive: false,
+    description: 'Specialized intensive engineering track covering backend architecture, .NET systems, and database scalability.',
+    bullets: [
+      'Architected relational database schemas and optimized complex SQL queries',
+      'Implemented clean OOP architectures, repository patterns, and dependency injection',
+      'Developed and secured RESTful endpoints with authentication and validation middleware',
+    ],
+  },
+  {
+    role: 'Cloud Architecture & Systems Trainee',
+    organization: 'National Telecommunication Institute (NTI)',
+    organizationUrl: 'https://nti.sci.eg/',
+    location: 'Cairo / Remote',
+    type: 'Summer Intensive',
+    period: 'Summer 2024',
+    isActive: false,
+    description: 'Engineering training focused on cloud infrastructure paradigms, distributed services, and network fundamentals.',
+    bullets: [
+      'Explored distributed computing principles, cloud scalability models, and containerization',
+      'Hands-on system provisioning, virtualization environments, and microservice deployment',
+      'Analyzed high-availability patterns and performance optimization in networked systems',
+    ],
+  },
+  {
+    role: 'Backend Member',
+    organization: 'Microsoft Student Club SCU',
+    location: 'Suez Canal University',
+    type: 'Technical Club',
+    period: '2023 — 2024',
+    isActive: false,
+    description: 'Collaborated on software engineering initiatives, technical workshops, and server-side discussions within the university developer ecosystem.',
+    bullets: [
+      'Delivered peer code reviews and architectural sessions on modern backend stacks',
+      'Contributed to student hackathons and collaborative full-stack projects',
+    ],
+  },
+];
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="py-20 border-t border-zinc-800/80 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal direction="up">
-          <SectionHeading
-            badge="Professional Development"
-            title="Training & Technical Activities"
-            subtitle="Specialized summer engineering programs, cloud architecture training, and student developer community leadership."
-          />
-        </Reveal>
+    <section id="experience" className="w-full">
+      <h2 className="mb-7 font-display text-2xl uppercase tracking-wide text-foreground sm:text-3xl">
+        Experience
+      </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Column: Summer Trainings & Programs */}
-          <div className="lg:col-span-7 space-y-6">
-            <Reveal direction="left" delay={100}>
-              <div className="flex items-center gap-2 mb-4">
-                <GraduationCap className="w-5 h-5 text-cyan-400" />
-                <h3 className="text-lg font-bold text-white tracking-tight">
-                  Summer Engineering Trainings & Courses
-                </h3>
-              </div>
-            </Reveal>
-
-            <div className="space-y-4">
-              {TRAINING_EXPERIENCE.map((item, idx) => (
-                <Reveal key={idx} direction="up" delay={idx * 75}>
-                  <div className="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800/80 hover:border-cyan-500/40 card-hover transition-all flex flex-col justify-between">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                      <h4 className="text-sm sm:text-base font-semibold text-zinc-100">
-                        {item.title}
-                      </h4>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700/60 self-start sm:self-auto">
-                        {item.institution}
-                      </span>
-                    </div>
-
-                    {item.description && (
-                      <p className="text-xs text-zinc-400 leading-relaxed">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Technical Activities */}
-          <div className="lg:col-span-5 space-y-6">
-            <Reveal direction="right" delay={150}>
-              <div className="flex items-center gap-2 mb-4">
-                <Users className="w-5 h-5 text-emerald-400" />
-                <h3 className="text-lg font-bold text-white tracking-tight">
-                  Technical Community & Activities
-                </h3>
-              </div>
-            </Reveal>
-
-            <div className="space-y-4">
-              {TECHNICAL_ACTIVITIES.map((act, idx) => (
-                <Reveal key={idx} direction="right" delay={idx * 100}>
-                  <div className="p-5 rounded-xl bg-gradient-to-br from-zinc-900/80 to-zinc-950/80 border border-zinc-800/80 hover:border-emerald-500/40 card-hover transition-all">
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          {act.role.includes('Competitive') ? (
-                            <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
-                          ) : (
-                            <Terminal className="w-4 h-4 text-emerald-400 shrink-0" />
-                          )}
-                          <h4 className="text-sm font-semibold text-white">
-                            {act.role}
-                          </h4>
-                        </div>
-                        <p className="text-xs font-mono text-cyan-400 mt-0.5">
-                          {act.organization}
-                        </p>
-                      </div>
-                      {act.location && (
-                        <span className="text-[11px] font-mono text-zinc-500">
-                          {act.location}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-xs text-zinc-300 leading-relaxed">
-                      {act.focus}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
+      <ol className="relative border-l border-border/80 ms-2 sm:ms-3">
+        {EXPERIENCES.map((exp, index) => (
+          <li key={`${exp.organization}-${index}`} className="relative flex gap-4 pb-8 last:pb-0 ps-6">
+            {/* Timeline Dot */}
+            <div className="absolute -start-[7px] top-6">
+              <span
+                aria-hidden="true"
+                className={`flex size-3 rounded-full ring-4 ring-background ${
+                  exp.isActive ? 'bg-success animate-pulse' : 'bg-muted/70'
+                }`}
+              />
             </div>
 
-            {/* Note on positioning */}
-            <Reveal direction="up" delay={300}>
-              <div className="p-4 rounded-xl bg-zinc-950/60 border border-zinc-800/80 text-xs font-mono text-zinc-400 space-y-1 card-hover">
-                <span className="text-zinc-500 block">Positioning Note:</span>
-                <p className="text-[12px] text-zinc-300">
-                  These student activities and competitive programming forums represent dedicated community collaboration and technical skill building throughout university studies.
-                </p>
+            {/* Experience Card */}
+            <article className="flex-1 rounded-card border border-border bg-surface p-6 shadow-xs transition-transform duration-200 hover:-translate-y-0.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-display text-xl tracking-wide text-foreground">
+                  {exp.role}
+                </h3>
+                <span className="inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1 font-display-alt text-[12px] tracking-wide text-muted">
+                  {exp.isActive && <span className="size-1.5 rounded-full bg-success" />}
+                  {exp.period}
+                </span>
               </div>
-            </Reveal>
-          </div>
-        </div>
-      </div>
+
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                {exp.organizationUrl ? (
+                  <a
+                    href={exp.organizationUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group/link inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 hover:underline"
+                  >
+                    <Building className="size-3.5 text-muted" />
+                    <span>{exp.organization}</span>
+                    <ExternalLink className="size-3 text-muted transition-colors group-hover/link:text-foreground" />
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                    <Building className="size-3.5 text-muted" />
+                    {exp.organization}
+                  </span>
+                )}
+
+                <span className="inline-flex items-center gap-1.5 text-muted">
+                  <MapPin className="size-3.5" />
+                  {exp.location}
+                </span>
+
+                <span className="inline-flex items-center rounded-pill border border-border px-2.5 py-0.5 font-display-alt text-[11px] uppercase tracking-wide text-muted">
+                  {exp.type}
+                </span>
+              </div>
+
+              <p className="mt-3 text-sm leading-6 text-muted">
+                {exp.description}
+              </p>
+
+              <ul className="mt-3 list-disc space-y-1.5 ps-5 text-sm leading-6 text-muted">
+                {exp.bullets.map((bullet, bIndex) => (
+                  <li key={bIndex}>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

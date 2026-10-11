@@ -1,97 +1,322 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090b10;
-  --foreground: #f1f5f9;
-  --surface: #0f131a;
-  --surface-border: #1f2937;
-  --surface-card: #131722;
-  --surface-hover: #192030;
-  --accent-blue: #38bdf8;
-  --accent-cyan: #06b6d4;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
+  color-scheme: light;
+  --background: #fafafa;
+  --surface: #ffffff;
+  --foreground: #111111;
+  --muted: #666666;
+  --border: #e8e8e8;
+  --accent: #111111;
+  --accent-foreground: #ffffff;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+  --font-display: var(--font-bebas), "Bebas Neue", sans-serif;
+  --font-display-alt: var(--font-oswald), "Oswald", sans-serif;
+  --font-sans: var(--font-manrope), "Manrope", sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --surface: #111111;
+  --foreground: #f5f5f5;
+  --muted: #999999;
+  --border: #242424;
+  --accent: #ffffff;
+  --accent-foreground: #111111;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--color-success);
+  --color-danger: var(--color-danger);
+  --font-display: var(--font-display);
+  --font-display-alt: var(--font-display-alt);
+  --font-sans: var(--font-sans);
+  --radius-card: var(--radius-card);
+  --radius-pill: var(--radius-pill);
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  scrollbar-color: var(--border) transparent;
+  scrollbar-width: thin;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
-  text-rendering: optimizeLegibility;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
 }
 
-/* Custom scrollbar */
+/* Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-display-alt {
+  font-family: var(--font-display-alt);
+}
+
+/* Rounded tokens */
+.rounded-card {
+  border-radius: var(--radius-card);
+}
+
+.rounded-pill {
+  border-radius: var(--radius-pill);
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090b10;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2937;
-  border-radius: 4px;
+  background-color: var(--border);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+  background-color: var(--muted);
 }
 
 ::selection {
-  background: #0284c7;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
-/* Technical grid background */
-.tech-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+/* Pill Navigation */
+.pill-nav-container {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
 }
 
-.tech-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
-  background-size: 24px 24px;
+.pill-nav {
+  --nav-h: 44px;
+  --pill-pad-x: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  box-sizing: border-box;
 }
 
-/* Glass panel */
-.glass-panel {
-  background: rgba(15, 19, 26, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.pill-logo {
+  width: var(--nav-h);
+  height: var(--nav-h);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* Monospace font helper */
-.font-code {
-  font-family: var(--font-geist-mono), monospace;
+.pill-logo:hover {
+  transform: scale(1.05);
 }
 
-/* Card hover glow & lift */
-.card-hover {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+.pill-nav-items {
+  height: var(--nav-h);
+  background: var(--accent);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  gap: 3px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
 }
 
-.card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.12);
-  border-color: rgba(6, 182, 212, 0.35);
+.pill-item {
+  height: 100%;
+  padding: 0 var(--pill-pad-x);
+  background: var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-display-alt);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
 }
 
+.pill-item:hover {
+  background: color-mix(in srgb, var(--surface) 80%, var(--accent));
+  color: var(--foreground);
+}
+
+.pill-item.is-active {
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.pill-item.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--foreground);
+}
+
+.pill-nav-slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-nav-slot button,
+.pill-nav-slot a {
+  width: var(--nav-h);
+  height: var(--nav-h);
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border: none;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.pill-nav-slot button:hover,
+.pill-nav-slot a:hover {
+  transform: scale(1.05);
+}
+
+/* Mobile Bottom Dock */
+.dock-outer {
+  position: fixed;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: calc(100vw - 1.5rem);
+}
+
+.dock-panel {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.dock-item {
+  width: 44px;
+  height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.dock-item:hover,
+.dock-item.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.dock-static--logo {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-foreground);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Infinite Logo Marquee */
+.logoloop {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.logoloop__track {
+  display: flex;
+  width: max-content;
+  animation: logoloop-scroll 32s linear infinite;
+}
+
+.logoloop:hover .logoloop__track {
+  animation-play-state: paused;
+}
+
+.logoloop__list {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 8px;
+  list-style: none;
+  margin: 0;
+}
+
+@keyframes logoloop-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

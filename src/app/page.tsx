@@ -1,23 +1,17 @@
 import React from 'react';
 import { Hero } from '@/components/home/Hero';
-import { AboutSection } from '@/components/home/AboutSection';
-import { TechnicalFocus } from '@/components/home/TechnicalFocus';
-import { ProjectsSection } from '@/components/home/ProjectsSection';
 import { SkillsSection } from '@/components/home/SkillsSection';
 import { ExperienceSection } from '@/components/home/ExperienceSection';
-import { EducationSection } from '@/components/home/EducationSection';
+import { ProjectsSection } from '@/components/home/ProjectsSection';
 import { ContactSection } from '@/components/home/ContactSection';
 
 export default function Home() {
   return (
-    <main className="flex-1 w-full flex flex-col">
+    <main className="mx-auto flex max-w-5xl flex-col gap-24 px-6 md:pt-28">
       <Hero />
-      <AboutSection />
-      <TechnicalFocus />
-      <ProjectsSection />
       <SkillsSection />
       <ExperienceSection />
-      <EducationSection />
+      <ProjectsSection />
       <ContactSection />
     </main>
   );

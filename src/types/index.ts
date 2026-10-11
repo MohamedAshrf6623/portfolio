@@ -18,6 +18,7 @@ export interface Project {
   }[];
   githubUrl?: string;
   demoUrl?: string;
+  liveUrl?: string;
   screenshotCaption?: string;
   tags: string[];
   isFeatured?: boolean;

@@ -1,71 +1,75 @@
-import React from 'react';
-import { SectionHeading } from '@/components/common/SectionHeading';
-import { SKILL_CATEGORIES } from '@/data/profile';
-import { Code2, Server, Database, Wrench, Binary } from 'lucide-react';
-import { Reveal } from '@/components/common/Reveal';
+'use client';
 
-const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  'Languages': <Code2 className="w-4 h-4 text-cyan-400" />,
-  'Frameworks & Technologies': <Server className="w-4 h-4 text-emerald-400" />,
-  'Databases': <Database className="w-4 h-4 text-amber-400" />,
-  'Developer Tools & ORMs': <Wrench className="w-4 h-4 text-purple-400" />,
-  'Engineering Fundamentals': <Binary className="w-4 h-4 text-rose-400" />,
-};
+import React from 'react';
+import {
+  Code,
+  Cpu,
+  Database,
+  FileCode,
+  GitBranch,
+  Layers,
+  Server,
+  Terminal,
+  Workflow,
+  Globe,
+} from 'lucide-react';
+
+interface SkillItem {
+  name: string;
+  category: string;
+  icon: React.ReactNode;
+}
+
+const ALL_SKILLS: SkillItem[] = [
+  { name: 'TypeScript', category: 'Language', icon: <FileCode className="size-4 text-blue-500" /> },
+  { name: 'Next.js', category: 'Framework', icon: <Globe className="size-4 text-zinc-400" /> },
+  { name: 'React', category: 'Frontend', icon: <Layers className="size-4 text-cyan-400" /> },
+  { name: 'Node.js', category: 'Backend', icon: <Server className="size-4 text-emerald-500" /> },
+  { name: 'Python', category: 'Language', icon: <Code className="size-4 text-amber-400" /> },
+  { name: 'C / C++', category: 'Systems', icon: <Cpu className="size-4 text-sky-400" /> },
+  { name: 'PostgreSQL', category: 'Database', icon: <Database className="size-4 text-indigo-400" /> },
+  { name: 'MongoDB', category: 'Database', icon: <Database className="size-4 text-emerald-400" /> },
+  { name: 'Socket.io', category: 'Real-Time', icon: <Workflow className="size-4 text-rose-400" /> },
+  { name: 'Tailwind CSS', category: 'Styling', icon: <Layers className="size-4 text-cyan-500" /> },
+  { name: 'Docker', category: 'DevOps', icon: <Server className="size-4 text-blue-400" /> },
+  { name: 'Git', category: 'Tooling', icon: <GitBranch className="size-4 text-orange-500" /> },
+  { name: 'Linux / UNIX', category: 'Systems', icon: <Terminal className="size-4 text-yellow-500" /> },
+  { name: 'Express / NestJS', category: 'Backend', icon: <Server className="size-4 text-red-500" /> },
+  { name: 'REST APIs', category: 'Architecture', icon: <Workflow className="size-4 text-purple-400" /> },
+];
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="py-20 border-t border-zinc-800/80 bg-[#07090e]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal direction="up">
-          <SectionHeading
-            badge="Technical Competencies"
-            title="Skills & Tooling"
-            subtitle="Direct technical proficiency across system languages, backend frameworks, database engines, and software engineering principles."
-          />
-        </Reveal>
+    <section id="skills" className="w-full">
+      <h2 className="mb-7 font-display text-2xl uppercase tracking-wide text-foreground sm:text-3xl">
+        Skills
+      </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SKILL_CATEGORIES.map((cat, index) => (
-            <Reveal
-              key={cat.title}
-              direction="up"
-              delay={index * 80}
-              className="h-full"
-            >
-              <div className="p-6 rounded-xl bg-zinc-900/60 border border-zinc-800/80 hover:border-cyan-500/40 card-hover h-full flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <div className="p-2 rounded-lg bg-zinc-800 border border-zinc-700/60">
-                      {CATEGORY_ICONS[cat.title] || <Code2 className="w-4 h-4 text-cyan-400" />}
-                    </div>
-                    <h3 className="text-base font-semibold text-white tracking-tight">
-                      {cat.title}
-                    </h3>
-                  </div>
+      <div className="logoloop" role="region" aria-label="Skills Marquee">
+        <div className="logoloop__track">
+          {/* List 1 */}
+          <ul className="logoloop__list" role="list">
+            {ALL_SKILLS.map((skill) => (
+              <li key={`skill-1-${skill.name}`} className="shrink-0">
+                <span className="inline-flex items-center gap-2 rounded-[14px] border border-border bg-surface px-5 py-3 text-[13px] font-semibold text-foreground transition-all duration-200 hover:border-accent hover:-translate-y-0.5 cursor-default shadow-xs">
+                  {skill.icon}
+                  <span>{skill.name}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
 
-                  <p className="text-xs text-zinc-400 mb-4 leading-relaxed">
-                    {cat.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {cat.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-800/80 text-zinc-200 border border-zinc-700/70 hover:border-cyan-500/60 hover:text-white hover:bg-zinc-800 transition-all cursor-default"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-3 border-t border-zinc-800/60 flex items-center justify-between text-[11px] font-mono text-zinc-500">
-                  <span>Verified in projects</span>
-                  <span className="text-zinc-400">{cat.skills.length} skills</span>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+          {/* List 2 (Duplicate for infinite seamless loop) */}
+          <ul className="logoloop__list" role="list" aria-hidden="true">
+            {ALL_SKILLS.map((skill) => (
+              <li key={`skill-2-${skill.name}`} className="shrink-0">
+                <span className="inline-flex items-center gap-2 rounded-[14px] border border-border bg-surface px-5 py-3 text-[13px] font-semibold text-foreground transition-all duration-200 hover:border-accent hover:-translate-y-0.5 cursor-default shadow-xs">
+                  {skill.icon}
+                  <span>{skill.name}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

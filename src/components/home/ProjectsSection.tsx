@@ -2,195 +2,175 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { PROJECTS } from '@/data/projects';
-import { SectionHeading } from '@/components/common/SectionHeading';
-import { Badge } from '@/components/common/Badge';
-import { ArrowUpRight, ExternalLink, Terminal, Layers, Cpu, Search, Sparkles } from 'lucide-react';
+import { ExternalLink, ArrowRight, ChevronLeft, ChevronRight, Terminal, Globe } from 'lucide-react';
 import { GithubIcon } from '@/components/common/Icons';
-import { ScreenshotMockup } from '@/components/projects/ScreenshotMockup';
-import { Reveal } from '@/components/common/Reveal';
+import { PROJECTS } from '@/data/projects';
 
 export function ProjectsSection() {
-  const [filter, setFilter] = useState<'All' | 'Full-Stack' | 'Systems & Low-Level' | 'Backend & Algorithms'>('All');
+  const featuredProjects = PROJECTS.filter((p) => p.isFeatured || ['nexus-engine', 'talkie', 'gitsh', 'natours'].includes(p.slug));
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const filteredProjects = PROJECTS.filter((project) => {
-    if (filter === 'All') return true;
-    return project.category === filter;
-  });
+  const current = featuredProjects[activeIndex] || featuredProjects[0];
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % featuredProjects.length);
+  };
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length);
+  };
 
   return (
-    <section id="projects" className="py-20 border-t border-zinc-800/80 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <SectionHeading
-            badge="Engineering Portfolio"
-            title="Featured Projects"
-            subtitle="Architectural implementations spanning full-stack real-time platforms, search systems, low-level UNIX programming, and custom developer tooling."
-            className="mb-0"
-          />
+    <section id="projects" className="w-full">
+      <h2 className="mb-7 font-display text-2xl uppercase tracking-wide text-foreground sm:text-3xl">
+        Featured Projects
+      </h2>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg bg-zinc-900 border border-zinc-800 self-start md:self-end">
-            {(['All', 'Backend & Algorithms', 'Systems & Low-Level', 'Full-Stack'] as const).map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setFilter(cat)}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono transition-all cursor-pointer ${
-                  filter === cat
-                    ? 'bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/40 shadow-sm'
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-800/50 border border-transparent'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+      <div>
+        {/* Interactive Project Showcase Frame */}
+        <div className="relative rounded-card border border-border bg-surface overflow-hidden shadow-md">
+          <div className="relative h-[320px] sm:h-[400px] w-full flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-surface via-surface to-background">
+            {/* Top Bar with Category Badge and Controls */}
+            <div className="flex items-center justify-between gap-4">
+              <span className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-background/80 px-3 py-1 font-display-alt text-[12px] font-medium uppercase tracking-wide text-foreground backdrop-blur-sm shadow-xs">
+                {current.category}
+              </span>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous project"
+                  className="flex size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground active:scale-95 cursor-pointer"
+                >
+                  <ChevronLeft className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next project"
+                  className="flex size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground active:scale-95 cursor-pointer"
+                >
+                  <ChevronRight className="size-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Visual Centerpiece Mockup */}
+            <div className="my-auto text-center flex flex-col items-center justify-center">
+              <div className="size-16 sm:size-20 rounded-2xl border border-border bg-background/80 flex items-center justify-center shadow-inner mb-4">
+                {current.slug === 'nexus-engine' ? (
+                  <Globe className="size-8 text-cyan-400" />
+                ) : current.slug === 'talkie' ? (
+                  <Globe className="size-8 text-emerald-400" />
+                ) : (
+                  <Terminal className="size-8 text-amber-400" />
+                )}
+              </div>
+              <h3 className="font-display text-3xl sm:text-5xl uppercase tracking-tight text-foreground">
+                {current.title}
+              </h3>
+              <p className="font-display-alt text-sm sm:text-base text-muted tracking-wide mt-1">
+                {current.subtitle}
+              </p>
+            </div>
+
+            {/* Bottom Project Stats / Links */}
+            <div className="flex items-center justify-between flex-wrap gap-2 pt-4 border-t border-border/50">
+              <div className="flex items-center gap-2 text-xs text-muted">
+                <span>{activeIndex + 1} of {featuredProjects.length}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                {current.githubUrl && (
+                  <a
+                    href={current.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-foreground transition-colors"
+                  >
+                    <GithubIcon className="size-3.5" />
+                    Source
+                  </a>
+                )}
+                {(current.liveUrl || current.demoUrl) && (
+                  <a
+                    href={current.liveUrl || current.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-foreground transition-colors"
+                  >
+                    <ExternalLink className="size-3.5" />
+                    Live
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Project Cards Grid */}
-        <div className="space-y-12">
-          {filteredProjects.map((project, index) => {
-            const isTopTier = project.slug === 'nexus-engine' || project.slug === 'talkie';
-
-            return (
-              <Reveal
-                key={project.slug}
-                direction="up"
-                delay={index * 100}
-                className="w-full"
-              >
-                <div
-                  className={`rounded-2xl border transition-all duration-300 overflow-hidden card-hover ${
-                    isTopTier
-                      ? 'border-zinc-700/80 bg-gradient-to-b from-zinc-900/90 to-zinc-950/90 shadow-2xl p-6 sm:p-8'
-                      : 'border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900/80 hover:border-zinc-700 p-6'
-                  }`}
-                >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  {/* Left Column: Information */}
-                  <div className={`space-y-4 ${isTopTier ? 'lg:col-span-5' : 'lg:col-span-6'}`}>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="cyan">{project.category}</Badge>
-                      {project.period && (
-                        <span className="text-[11px] font-mono text-zinc-500">
-                          {project.period}
-                        </span>
-                      )}
-                      {isTopTier && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-amber-400 bg-amber-950/50 border border-amber-800/50 px-2 py-0.5 rounded">
-                          <Sparkles className="w-3 h-3" />
-                          <span>Core Showcase</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-300 tracking-tight">
-                        <Link href={`/projects/${project.slug}`} className="hover:underline">
-                          {project.title}
-                        </Link>
-                      </h3>
-                      {project.subtitle && (
-                        <p className="text-xs sm:text-sm font-mono text-cyan-400/90 mt-0.5">
-                          {project.subtitle}
-                        </p>
-                      )}
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
-                      {project.shortDescription}
-                    </p>
-
-                    {/* Key Technical Highlights */}
-                    <div className="pt-1">
-                      <span className="text-xs font-mono text-zinc-500 block mb-1.5">
-                        Technical Highlights:
-                      </span>
-                      <ul className="space-y-1 text-xs text-zinc-300">
-                        {project.features.slice(0, 3).map((feat, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <span className="text-cyan-400 font-mono mt-0.5">›</span>
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Tech Stack Pills */}
-                    <div className="pt-2">
-                      <span className="text-xs font-mono text-zinc-500 block mb-1.5">
-                        Technologies:
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-800/90 text-zinc-300 border border-zinc-700/60"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Buttons & Links */}
-                    <div className="flex flex-wrap items-center gap-3 pt-3">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-cyan-500 hover:bg-cyan-400 text-black transition-colors"
-                      >
-                        <span>View Project Breakdown</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-
-                      {project.githubUrl ? (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono border border-zinc-700 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>Code Repository</span>
-                        </a>
-                      ) : (
-                        <span
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono border border-zinc-800/80 bg-zinc-950/40 text-zinc-500 cursor-not-allowed"
-                          title="Repository link will be linked upon public release"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5 text-zinc-600" />
-                          <span>Repository (On Request)</span>
-                        </span>
-                      )}
-
-                      {project.demoUrl ? (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono border border-zinc-700 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Live Demo</span>
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  {/* Right Column: Relevant Visual / Technical Mockup */}
-                  <div className={`${isTopTier ? 'lg:col-span-7' : 'lg:col-span-6'}`}>
-                    <ScreenshotMockup
-                      slug={project.slug}
-                      title={project.title}
-                      caption={project.screenshotCaption}
-                    />
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          );
-        })}
+        {/* Carousel Pagination Dots */}
+        <div className="mt-4 flex items-center justify-center gap-2" aria-hidden="true">
+          {featuredProjects.map((p, index) => (
+            <button
+              key={p.slug}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Jump to project ${p.title}`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                index === activeIndex ? 'w-6 bg-accent' : 'w-1.5 bg-border hover:bg-muted'
+              }`}
+            />
+          ))}
         </div>
+        <p className="mt-2 text-center text-[12px] text-muted">
+          Click arrows or dots to browse featured projects
+        </p>
+
+        {/* Project Details Card Below */}
+        <div className="mt-6 rounded-card border border-border bg-surface p-6 sm:p-7 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-display text-2xl tracking-wide text-foreground">
+              {current.title}
+            </h3>
+            <span className="font-display-alt text-xs text-muted tracking-wide">
+              {current.period}
+            </span>
+          </div>
+
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
+            {current.shortDescription}
+          </p>
+
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {current.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-pill border border-border px-3 py-1 font-display-alt text-[12px] tracking-wide text-muted"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-5 flex items-center justify-between pt-2">
+            <Link
+              href={`/projects/${current.slug}`}
+              className="inline-flex items-center gap-1.5 font-display-alt text-[14px] tracking-wide text-foreground hover:opacity-80 transition-opacity"
+            >
+              View details <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* See More Projects CTA Button */}
+      <div className="mt-8 text-center">
+        <Link
+          href="/projects"
+          className="inline-flex items-center justify-center gap-2 rounded-pill bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-opacity duration-200 hover:opacity-90 active:scale-95 shadow-md"
+        >
+          See More Projects
+        </Link>
       </div>
     </section>
   );
