@@ -1,4 +1,4 @@
-# ⚡ Mohamed Ashraf — Developer Portfolio
+# Mohamed Ashraf — Developer Portfolio
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16.3.7-black?style=for-the-badge&logo=next.js)
 ![React 19](https://img.shields.io/badge/React-19.2.8-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -12,24 +12,24 @@ Designed with modern UI/UX principles, glassmorphism, interactive CLI terminal e
 
 ---
 
-## 🚀 Live Demo & Repository
+## Live Demo & Repository
 - **GitHub Repository**: [MohamedAshrf6623/portfolio](https://github.com/MohamedAshrf6623/portfolio)
 
 ---
 
-## ✨ Features & Highlights
+## Features & Highlights
 
-- **🖥️ Interactive CLI Terminal Simulator (`TerminalWidget.tsx`)**: An embedded interactive Unix-style shell that supports commands like `help`, `about`, `skills`, `projects`, `contact`, `clear`, `whoami`, `sudo`, and `history`.
-- **🏗️ Structured Project Technical Deep-Dives**: Detailed breakdowns for full-stack and low-level projects, complete with code snippets, architecture summaries, and technical decision rationale.
-- **✨ Scroll-Triggered Reveal Animations (`Reveal.tsx`)**: Lightweight, smooth entry animations using the native JavaScript `IntersectionObserver` API without heavy third-party animation libraries.
-- **🎨 Glassmorphism & Dark Aesthetic**: Modern dark mode UI with sleek gradients, subtle glowing effects, backdrop blur, custom CSS scrollbars, and fine typography powered by Geist fonts.
-- **📱 Floating Pill Navigation & Mobile Dock (`PillNav.tsx` & `MobileDock.tsx`)**: Dynamic navigation bar with active-section tracking and an optimized mobile quick-access dock.
-- **📧 Quick Email Copy Utility (`CopyEmailButton.tsx`)**: Interactive click-to-copy button with instant visual feedback and tooltip notifications.
-- **🔍 Automated SEO & Metadata**: Dynamically generated `sitemap.ts` and `robots.ts` routes, OpenGraph metadata, structured headings, and semantic HTML5 elements.
+- **Interactive CLI Terminal Simulator (`TerminalWidget.tsx`)**: An embedded interactive Unix-style shell that supports commands like `help`, `about`, `skills`, `projects`, `contact`, `clear`, `whoami`, `sudo`, and `history`.
+- **Structured Project Technical Deep-Dives**: Detailed breakdowns for full-stack and low-level projects, complete with code snippets, architecture summaries, and technical decision rationale.
+- **Scroll-Triggered Reveal Animations (`Reveal.tsx`)**: Lightweight, smooth entry animations using the native JavaScript `IntersectionObserver` API without heavy third-party animation libraries.
+- **Glassmorphism & Dark Aesthetic**: Modern dark mode UI with sleek gradients, subtle glowing effects, backdrop blur, custom CSS scrollbars, and fine typography powered by Geist fonts.
+- **Floating Pill Navigation & Mobile Dock (`PillNav.tsx` & `MobileDock.tsx`)**: Dynamic navigation bar with active-section tracking and an optimized mobile quick-access dock.
+- **Quick Email Copy Utility (`CopyEmailButton.tsx`)**: Interactive click-to-copy button with instant visual feedback and tooltip notifications.
+- **Automated SEO & Metadata**: Dynamically generated `sitemap.ts` and `robots.ts` routes, OpenGraph metadata, structured headings, and semantic HTML5 elements.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Category | Technology | Description |
 | :--- | :--- | :--- |
@@ -42,7 +42,7 @@ Designed with modern UI/UX principles, glassmorphism, interactive CLI terminal e
 
 ---
 
-## 📐 Architecture & Design Patterns
+## Architecture & Design Patterns
 
 The codebase is engineered following solid software design principles to ensure maintainability, scalability, and high performance.
 
@@ -88,7 +88,7 @@ Instead of importing heavy animation dependencies, section entry animations util
 
 ---
 
-## 📂 Project Directory Structure
+## Project Directory Structure
 
 ```
 .
@@ -137,7 +137,7 @@ Instead of importing heavy animation dependencies, section entry animations util
 
 ---
 
-## ⚙️ Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
 ### Prerequisites
 - **Node.js**: `v18.17.0` or higher
@@ -168,7 +168,7 @@ npm run start
 
 ---
 
-## 🎨 Customization Guide
+## Customization Guide
 
 - **Personal Information**: Edit `src/data/profile.ts` to update bio, social links, work experience, education, and skills.
 - **Projects**: Edit `src/data/projects.ts` to add or modify projects, code snippets, architectural breakdowns, and demo links.
@@ -176,18 +176,18 @@ npm run start
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Mohamed Ashraf**  
 *Software Engineer | Full-Stack & Systems Developer*
 
-- 🌐 **Portfolio**: [Mohamed Ashraf Portfolio](https://github.com/MohamedAshrf6623/portfolio)
-- 🐙 **GitHub**: [@MohamedAshrf6623](https://github.com/MohamedAshrf6623)
-- 💼 **LinkedIn**: [Mohamed Ashraf](https://www.linkedin.com/in/mohamed-ashraf-w12345/)
-- 📧 **Email**: [mohamed.ashraf.w12345@gmail.com](mailto:mohamed.ashraf.w12345@gmail.com)
+- **Portfolio**: [Mohamed Ashraf Portfolio](https://github.com/MohamedAshrf6623/portfolio)
+- **GitHub**: [@MohamedAshrf6623](https://github.com/MohamedAshrf6623)
+- **LinkedIn**: [Mohamed Ashraf](https://www.linkedin.com/in/mohamed-ashraf-w12345/)
+- **Email**: [mohamed.ashraf.w12345@gmail.com](mailto:mohamed.ashraf.w12345@gmail.com)
 
 ---
 
-## 📄 License
+## License
 
 This project is open-source under the [MIT License](LICENSE).
