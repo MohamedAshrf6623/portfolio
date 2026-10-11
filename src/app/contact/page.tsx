@@ -79,7 +79,7 @@ export function ContactPage() {
               </a>
 
               <a
-                href="https://t.me/MohamedAshraf"
+                href={PERSONAL_INFO.telegram}
                 target="_blank"
                 rel="noreferrer"
                 className="group flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 transition-transform duration-200 hover:translate-x-1 focus-visible:ring-2 focus-visible:ring-accent"
@@ -90,7 +90,7 @@ export function ContactPage() {
                 <span className="flex flex-col">
                   <span className="text-sm font-semibold text-foreground">Telegram</span>
                   <span className="text-xs text-muted" dir="ltr">
-                    @MohamedAshraf
+                    +20 103 070 9699
                   </span>
                 </span>
               </a>

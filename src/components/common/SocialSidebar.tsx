@@ -31,7 +31,7 @@ export function SocialSidebar() {
     },
     {
       name: 'Telegram',
-      url: 'https://t.me/MohamedAshraf',
+      url: PERSONAL_INFO.telegram,
       icon: <TelegramIcon className="size-4" />,
     },
   ];

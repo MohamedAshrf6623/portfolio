@@ -10,6 +10,7 @@ export const PERSONAL_INFO = {
   phone: '+201030709699',
   linkedin: 'https://linkedin.com/in/Mohamed-Ashraf',
   github: 'https://github.com/MohamedAshrf6623',
+  telegram: 'https://t.me/+201030709699',
   cvUrl: 'https://drive.google.com/file/d/1q3hoE0uJLEMPUaMwI8D40ykO6Uf_xGSF/view?usp=drivesdk',
   languages: [
     { name: 'English', proficiency: 'Intermediate Proficiency' },

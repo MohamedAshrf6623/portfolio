@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Mail, FileText, Send } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '@/components/common/Icons';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon, TelegramIcon } from '@/components/common/Icons';
 import { PERSONAL_INFO } from '@/data/profile';
 
 export function ContactSection() {
@@ -36,6 +36,16 @@ export function ContactSection() {
         >
           <WhatsAppIcon className="size-4 text-muted" />
           WhatsApp
+        </a>
+
+        <a
+          href={PERSONAL_INFO.telegram}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[13px] text-foreground transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <TelegramIcon className="size-4 text-muted" />
+          Telegram
         </a>
 
         <a
