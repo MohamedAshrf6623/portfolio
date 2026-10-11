@@ -2,81 +2,7 @@
 
 import React from 'react';
 import { ExternalLink, MapPin, Building } from 'lucide-react';
-import { TECHNICAL_ACTIVITIES, TRAINING_EXPERIENCE } from '@/data/profile';
-
-interface ExperienceItem {
-  role: string;
-  organization: string;
-  organizationUrl?: string;
-  location: string;
-  type: string;
-  period: string;
-  isActive?: boolean;
-  description: string;
-  bullets: string[];
-}
-
-const EXPERIENCES: ExperienceItem[] = [
-  {
-    role: 'Competitive Programmer & Algorithmic Specialist',
-    organization: 'ICPC Suez Canal Community',
-    organizationUrl: 'https://icpc.global/',
-    location: 'Ismailia, Egypt',
-    type: 'Community',
-    period: '2023 — Present',
-    isActive: true,
-    description: 'Active competitor solving complex algorithmic challenges, data structure optimization, and competitive programming problems.',
-    bullets: [
-      'Top 5th class rank in Computer Engineering cohort at Suez Canal University',
-      'Advanced implementation of Dynamic Programming, Graph Theory, and Tree traversal algorithms',
-      'Optimization for strict time and memory complexity limits under competitive constraints',
-      'Continuous problem solving across Codeforces, LeetCode, and regional ICPC contests',
-    ],
-  },
-  {
-    role: 'Backend Engineering Trainee',
-    organization: 'Information Technology Institute (ITI)',
-    organizationUrl: 'https://iti.gov.eg/',
-    location: 'Ismailia / Remote',
-    type: 'Summer Intensive',
-    period: 'Summer 2024',
-    isActive: false,
-    description: 'Specialized intensive engineering track covering backend architecture, .NET systems, and database scalability.',
-    bullets: [
-      'Architected relational database schemas and optimized complex SQL queries',
-      'Implemented clean OOP architectures, repository patterns, and dependency injection',
-      'Developed and secured RESTful endpoints with authentication and validation middleware',
-    ],
-  },
-  {
-    role: 'Cloud Architecture & Systems Trainee',
-    organization: 'National Telecommunication Institute (NTI)',
-    organizationUrl: 'https://nti.sci.eg/',
-    location: 'Cairo / Remote',
-    type: 'Summer Intensive',
-    period: 'Summer 2024',
-    isActive: false,
-    description: 'Engineering training focused on cloud infrastructure paradigms, distributed services, and network fundamentals.',
-    bullets: [
-      'Explored distributed computing principles, cloud scalability models, and containerization',
-      'Hands-on system provisioning, virtualization environments, and microservice deployment',
-      'Analyzed high-availability patterns and performance optimization in networked systems',
-    ],
-  },
-  {
-    role: 'Backend Member',
-    organization: 'Microsoft Student Club SCU',
-    location: 'Suez Canal University',
-    type: 'Technical Club',
-    period: '2023 — 2024',
-    isActive: false,
-    description: 'Collaborated on software engineering initiatives, technical workshops, and server-side discussions within the university developer ecosystem.',
-    bullets: [
-      'Delivered peer code reviews and architectural sessions on modern backend stacks',
-      'Contributed to student hackathons and collaborative full-stack projects',
-    ],
-  },
-];
+import { EXPERIENCES } from '@/data/profile';
 
 export function ExperienceSection() {
   return (
@@ -129,25 +55,33 @@ export function ExperienceSection() {
                   </span>
                 )}
 
-                <span className="inline-flex items-center gap-1.5 text-muted">
-                  <MapPin className="size-3.5" />
-                  {exp.location}
-                </span>
+                {exp.location && (
+                  <span className="inline-flex items-center gap-1.5 text-muted">
+                    <MapPin className="size-3.5" />
+                    {exp.location}
+                  </span>
+                )}
 
-                <span className="inline-flex items-center rounded-pill border border-border px-2.5 py-0.5 font-display-alt text-[11px] uppercase tracking-wide text-muted">
-                  {exp.type}
-                </span>
+                {exp.type && (
+                  <span className="inline-flex items-center rounded-pill border border-border px-2.5 py-0.5 font-display-alt text-[11px] uppercase tracking-wide text-muted">
+                    {exp.type}
+                  </span>
+                )}
               </div>
 
-              <p className="mt-3 text-sm leading-6 text-muted">
-                {exp.description}
-              </p>
+              {exp.description && (
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  {exp.description}
+                </p>
+              )}
 
-              <ul className="mt-3 list-disc space-y-1.5 ps-5 text-sm leading-6 text-muted">
-                {exp.bullets.map((bullet, bIndex) => (
-                  <li key={bIndex}>{bullet}</li>
-                ))}
-              </ul>
+              {exp.bullets && exp.bullets.length > 0 && (
+                <ul className="mt-3.5 list-disc space-y-2 ps-5 text-sm leading-relaxed text-muted">
+                  {exp.bullets.map((bullet, bIndex) => (
+                    <li key={bIndex}>{bullet}</li>
+                  ))}
+                </ul>
+              )}
             </article>
           </li>
         ))}

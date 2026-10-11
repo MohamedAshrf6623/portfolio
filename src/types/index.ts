@@ -60,3 +60,15 @@ export interface CertificationItem {
   issuer: string;
   credentialUrl?: string;
 }
+
+export interface ExperienceItem {
+  role: string;
+  organization: string;
+  organizationUrl?: string;
+  location?: string;
+  type?: string;
+  period: string;
+  isActive?: boolean;
+  description?: string;
+  bullets: string[];
+}

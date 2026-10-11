@@ -1,4 +1,4 @@
-import { EducationInfo, SkillCategory, TechnicalActivity, TrainingItem, CertificationItem } from '@/types';
+import { EducationInfo, SkillCategory, TechnicalActivity, TrainingItem, CertificationItem, ExperienceItem } from '@/types';
 
 export const PERSONAL_INFO = {
   name: 'Mohamed Ashraf Nashat',
@@ -31,6 +31,22 @@ export const EDUCATION_DATA: EducationInfo = {
     'Core foundations: Operating Systems, Computer Architecture, Data Structures & Algorithms, Database Systems, Software Engineering',
   ],
 };
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    role: 'Software Engineer',
+    organization: 'Inflaixus',
+    organizationUrl: 'https://inflaixus.com',
+    location: 'Remote',
+    type: 'Engineering',
+    period: 'Jan 2026 – Oct 2026',
+    isActive: false,
+    bullets: [
+      'Built a text-to-speech (TTS) integration with AI models, streaming audio in real time over WebSockets and connecting backend services through gRPC.',
+      'Deployed a radiology system to production, containerizing its services with Docker and orchestrating them with Kubernetes.',
+    ],
+  },
+];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
