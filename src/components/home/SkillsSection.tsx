@@ -42,15 +42,15 @@ const ALL_SKILLS: SkillItem[] = [
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="w-full">
+    <section id="skills" className="w-full overflow-hidden">
       <Reveal direction="up" delay={0}>
         <h2 className="mb-6 sm:mb-7 font-display text-2xl uppercase tracking-wide text-foreground sm:text-3xl">
           Skills
         </h2>
       </Reveal>
 
-      <Reveal direction="up" delay={100}>
-        <div className="logoloop" role="region" aria-label="Skills Marquee">
+      <Reveal direction="up" delay={50}>
+        <div className="logoloop w-full overflow-hidden" role="region" aria-label="Skills Marquee">
           <div className="logoloop__track">
             {/* List 1 */}
             <ul className="logoloop__list" role="list">

@@ -16,8 +16,8 @@ export function Reveal({
   className = '',
   delay = 0,
   direction = 'up',
-  duration = 700,
-  threshold = 0.08,
+  duration = 600,
+  threshold = 0.01,
 }: RevealProps) {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -32,23 +32,37 @@ export function Reveal({
       return;
     }
 
+    // Immediate check if element is already in or near viewport
+    const rect = element.getBoundingClientRect();
+    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.top <= windowHeight + 50 && rect.bottom >= 0) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= windowHeight) {
           setIsVisible(true);
-          observer.unobserve(element); // only animate once when revealed
+          observer.unobserve(element);
         }
       },
       {
         threshold,
-        rootMargin: '0px 0px -20px 0px',
+        rootMargin: '50px 0px 50px 0px',
       }
     );
 
     observer.observe(element);
 
+    // Failsafe timeout so content is never permanently hidden
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 1200);
+
     return () => {
       observer.disconnect();
+      clearTimeout(timer);
     };
   }, [threshold]);
 
@@ -56,15 +70,15 @@ export function Reveal({
     if (isVisible) return 'none';
     switch (direction) {
       case 'up':
-        return 'translateY(36px)';
+        return 'translateY(24px)';
       case 'down':
-        return 'translateY(-36px)';
+        return 'translateY(-24px)';
       case 'left':
-        return 'translateX(-36px)';
+        return 'translateX(-24px)';
       case 'right':
-        return 'translateX(36px)';
+        return 'translateX(24px)';
       case 'scale':
-        return 'scale(0.95)';
+        return 'scale(0.96)';
       case 'none':
         return 'none';
     }

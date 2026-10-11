@@ -122,7 +122,7 @@ export function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="w-full">
+    <section id="projects" className="w-full overflow-hidden">
       <Reveal direction="up" delay={0}>
         <div className="flex items-center justify-between mb-6">
           <h2 className="font-display text-2xl uppercase tracking-wide text-foreground sm:text-3xl">

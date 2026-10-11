@@ -7,7 +7,7 @@ import { Reveal } from '@/components/common/Reveal';
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="w-full">
+    <section id="experience" className="w-full overflow-hidden">
       <Reveal direction="up" delay={0}>
         <h2 className="mb-7 font-display text-2xl uppercase tracking-wide text-foreground sm:text-3xl">
           Experience
@@ -16,7 +16,7 @@ export function ExperienceSection() {
 
       <ol className="relative border-l-2 border-border/60 ms-2 sm:ms-3">
         {EXPERIENCES.map((exp, index) => (
-          <Reveal key={`${exp.organization}-${index}`} direction="left" delay={index * 150 + 100}>
+          <Reveal key={`${exp.organization}-${index}`} direction="up" delay={index * 150 + 100}>
             <li className="relative flex gap-4 pb-8 last:pb-0 ps-6">
               {/* Timeline Dot */}
               <div className="absolute -start-[8px] top-6">

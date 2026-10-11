@@ -11,7 +11,7 @@ export function ContactSection() {
   const whatsappUrl = `https://wa.me/${PERSONAL_INFO.phone.replace(/[^0-9]/g, '')}`;
 
   return (
-    <section id="contact" className="pb-8 text-center w-full">
+    <section id="contact" className="pb-8 text-center w-full overflow-hidden">
       <Reveal direction="up" delay={0}>
         <h2 className="mb-4 font-display text-3xl uppercase tracking-wide text-foreground sm:text-4xl lg:text-5xl">
           Let&#x27;s work <span className="gradient-text">together</span>
