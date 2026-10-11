@@ -114,7 +114,7 @@ export function Hero() {
           fill
           priority
           sizes="(max-width: 768px) 300px, 380px"
-          className="object-cover object-center transition-transform duration-700 hover:scale-105"
+          className="object-cover object-[center_15%] transition-transform duration-700 hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
       </div>
