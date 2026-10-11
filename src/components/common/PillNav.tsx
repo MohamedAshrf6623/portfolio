@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from './ThemeContext';
+import { PERSONAL_INFO } from '@/data/profile';
 
 export function PillNav() {
   const pathname = usePathname();
@@ -55,7 +56,7 @@ export function PillNav() {
             </li>
             <li role="none">
               <a
-                href="/Mohamed_Ashraf_Resume.pdf"
+                href={PERSONAL_INFO.cvUrl}
                 target="_blank"
                 rel="noreferrer"
                 role="menuitem"

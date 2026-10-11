@@ -59,7 +59,7 @@ export function ContactSection() {
         </a>
 
         <a
-          href="/Mohamed_Ashraf_Resume.pdf"
+          href={PERSONAL_INFO.cvUrl}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[13px] text-foreground transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-accent"

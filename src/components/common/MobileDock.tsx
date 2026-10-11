@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, FolderGit2, Mail, FileDown, Moon, Sun } from 'lucide-react';
 import { useTheme } from './ThemeContext';
+import { PERSONAL_INFO } from '@/data/profile';
 
 export function MobileDock() {
   const pathname = usePathname();
@@ -50,7 +51,7 @@ export function MobileDock() {
         </Link>
 
         <a
-          href="/Mohamed_Ashraf_Resume.pdf"
+          href={PERSONAL_INFO.cvUrl}
           target="_blank"
           rel="noreferrer"
           className="dock-item"
