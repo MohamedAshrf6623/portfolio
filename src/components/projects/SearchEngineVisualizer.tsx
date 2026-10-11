@@ -111,14 +111,14 @@ export function SearchEngineVisualizer() {
         <span className="text-xs font-mono text-zinc-500 block mb-3">
           Pipeline Flow (Click stage to inspect implementation mechanics):
         </span>
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-2.5">
           {PIPELINE_STAGES.map((stage) => {
             const isSelected = selectedStage === stage.id;
             return (
               <button
                 key={stage.id}
                 onClick={() => setSelectedStage(stage.id)}
-                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between h-28 ${
+                className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between min-h-[6.5rem] sm:h-28 ${
                   isSelected
                     ? 'bg-zinc-850 border-amber-500/80 shadow-lg shadow-amber-950/20 bg-zinc-800/90'
                     : 'bg-zinc-900/50 border-zinc-800/80 hover:bg-zinc-900 hover:border-zinc-700'
@@ -183,8 +183,8 @@ export function SearchEngineVisualizer() {
                   key={i}
                   className="p-3 rounded-lg bg-zinc-900/70 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
-                  <span className="text-zinc-200 font-semibold">{res.doc}</span>
-                  <div className="flex items-center gap-3 text-[11px] text-zinc-400">
+                  <span className="text-zinc-200 font-semibold text-xs sm:text-sm">{res.doc}</span>
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] text-zinc-400">
                     <span>TF-IDF: <strong className="text-cyan-400">{res.tfidf}</strong></span>
                     <span>PageRank: <strong className="text-emerald-400">{res.pagerank}</strong></span>
                     <span className="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-800/60 text-amber-300 font-bold">

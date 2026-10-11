@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Bebas_Neue, Oswald, Manrope } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/common/ThemeContext';
@@ -7,6 +7,16 @@ import { MobileDock } from '@/components/common/MobileDock';
 import { SocialSidebar } from '@/components/common/SocialSidebar';
 import { Footer } from '@/components/common/Footer';
 import { PERSONAL_INFO, EDUCATION_DATA } from '@/data/profile';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
+};
 
 const bebasNeue = Bebas_Neue({
   weight: '400',

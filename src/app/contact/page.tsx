@@ -28,12 +28,12 @@ export function ContactPage() {
   };
 
   return (
-    <main className="mx-auto max-w-5xl px-6 pt-24 md:pt-28 pb-20">
+    <main className="mx-auto max-w-5xl px-4 sm:px-6 pt-20 sm:pt-24 md:pt-28 pb-28 sm:pb-20">
       <div>
-        <h1 className="font-display text-3xl tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl">
+        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl tracking-tight text-foreground uppercase">
           Get in touch
         </h1>
-        <p className="mt-3 max-w-xl text-sm sm:text-base leading-6 text-muted">
+        <p className="mt-2 sm:mt-3 max-w-xl text-xs sm:text-base leading-6 text-muted">
           Have an engineering opportunity or project in mind? Reach me directly or send a message and I&#x27;ll reply quickly.
         </p>
 
@@ -47,9 +47,9 @@ export function ContactPage() {
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background text-foreground border border-border">
                 <Mail className="size-4" />
               </span>
-              <span className="flex flex-col">
+              <span className="flex flex-col min-w-0">
                 <span className="text-sm font-semibold text-foreground">Email</span>
-                <span className="text-xs text-muted" dir="ltr">
+                <span className="text-xs text-muted truncate" dir="ltr">
                   {PERSONAL_INFO.email}
                 </span>
               </span>
@@ -124,7 +124,7 @@ export function ContactPage() {
           {/* Right Column: Contact Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-card border border-border bg-surface p-6 sm:p-7 shadow-xs"
+            className="rounded-card border border-border bg-surface p-5 sm:p-7 shadow-xs"
           >
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
@@ -197,7 +197,7 @@ export function ContactPage() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="inline-flex items-center justify-center gap-2 rounded-pill bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
+                className="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 rounded-pill bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
               >
                 {status === 'sending' ? 'Sending...' : 'Send message'}
                 <Send className="size-4" />

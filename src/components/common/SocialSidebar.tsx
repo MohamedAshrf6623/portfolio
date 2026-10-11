@@ -38,9 +38,9 @@ export function SocialSidebar() {
 
   return (
     <>
-      {/* Desktop Fixed Left Social Sidebar */}
+      {/* Desktop Fixed Left Social Sidebar - Only on >= xl (1280px) to prevent overlapping laptop content */}
       <aside
-        className="fixed start-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center"
+        className="fixed start-4 2xl:start-8 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center"
         aria-label="Social links"
       >
         <span className="mb-3 h-14 w-px bg-border" aria-hidden="true" />
@@ -65,8 +65,8 @@ export function SocialSidebar() {
         <span className="mt-3 h-14 w-px bg-border" aria-hidden="true" />
       </aside>
 
-      {/* Mobile Floating Social Button */}
-      <div className="fixed end-4 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 lg:hidden">
+      {/* Mobile & Small Laptop Floating Social Button */}
+      <div className="fixed end-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-6 z-40 xl:hidden">
         <div className="relative">
           {mobileOpen && (
             <div className="absolute bottom-14 end-0 flex flex-col gap-2 p-2 rounded-2xl border border-border bg-surface shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">

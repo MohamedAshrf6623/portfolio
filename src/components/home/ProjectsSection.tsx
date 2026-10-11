@@ -29,19 +29,19 @@ export function ProjectsSection() {
       <div>
         {/* Interactive Project Showcase Frame */}
         <div className="relative rounded-card border border-border bg-surface overflow-hidden shadow-md">
-          <div className="relative h-[320px] sm:h-[400px] w-full flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-surface via-surface to-background">
+          <div className="relative min-h-[300px] sm:min-h-[380px] w-full flex flex-col justify-between p-5 sm:p-8 bg-gradient-to-br from-surface via-surface to-background">
             {/* Top Bar with Category Badge and Controls */}
-            <div className="flex items-center justify-between gap-4">
-              <span className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-background/80 px-3 py-1 font-display-alt text-[12px] font-medium uppercase tracking-wide text-foreground backdrop-blur-sm shadow-xs">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-background/80 px-2.5 sm:px-3 py-1 font-display-alt text-[11px] sm:text-[12px] font-medium uppercase tracking-wide text-foreground backdrop-blur-sm shadow-xs truncate max-w-[200px] sm:max-w-none">
                 {current.category}
               </span>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous project"
-                  className="flex size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground active:scale-95 cursor-pointer"
+                  className="flex size-8 sm:size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground active:scale-95 cursor-pointer"
                 >
                   <ChevronLeft className="size-4" />
                 </button>
@@ -49,7 +49,7 @@ export function ProjectsSection() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next project"
-                  className="flex size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground active:scale-95 cursor-pointer"
+                  className="flex size-8 sm:size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground active:scale-95 cursor-pointer"
                 >
                   <ChevronRight className="size-4" />
                 </button>
@@ -57,30 +57,30 @@ export function ProjectsSection() {
             </div>
 
             {/* Visual Centerpiece Mockup */}
-            <div className="my-auto text-center flex flex-col items-center justify-center">
-              <div className="size-16 sm:size-20 rounded-2xl border border-border bg-background/80 flex items-center justify-center shadow-inner mb-4">
+            <div className="my-auto text-center flex flex-col items-center justify-center py-4">
+              <div className="size-14 sm:size-20 rounded-2xl border border-border bg-background/80 flex items-center justify-center shadow-inner mb-3 sm:mb-4">
                 {current.slug === 'nexus-engine' ? (
-                  <Globe className="size-8 text-cyan-400" />
+                  <Globe className="size-7 sm:size-8 text-cyan-400" />
                 ) : current.slug === 'talkie' ? (
-                  <Globe className="size-8 text-emerald-400" />
+                  <Globe className="size-7 sm:size-8 text-emerald-400" />
                 ) : (
-                  <Terminal className="size-8 text-amber-400" />
+                  <Terminal className="size-7 sm:size-8 text-amber-400" />
                 )}
               </div>
-              <h3 className="font-display text-3xl sm:text-5xl uppercase tracking-tight text-foreground">
+              <h3 className="font-display text-2xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-foreground">
                 {current.title}
               </h3>
-              <p className="font-display-alt text-sm sm:text-base text-muted tracking-wide mt-1">
+              <p className="font-display-alt text-xs sm:text-base text-muted tracking-wide mt-1 px-2 line-clamp-2">
                 {current.subtitle}
               </p>
             </div>
 
             {/* Bottom Project Stats / Links */}
-            <div className="flex items-center justify-between flex-wrap gap-2 pt-4 border-t border-border/50">
+            <div className="flex items-center justify-between flex-wrap gap-2 pt-3 border-t border-border/50">
               <div className="flex items-center gap-2 text-xs text-muted">
                 <span>{activeIndex + 1} of {featuredProjects.length}</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 {current.githubUrl && (
                   <a
                     href={current.githubUrl}
@@ -127,9 +127,9 @@ export function ProjectsSection() {
         </p>
 
         {/* Project Details Card Below */}
-        <div className="mt-6 rounded-card border border-border bg-surface p-6 sm:p-7 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-display text-2xl tracking-wide text-foreground">
+        <div className="mt-6 rounded-card border border-border bg-surface p-5 sm:p-7 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-display text-xl sm:text-2xl tracking-wide text-foreground">
               {current.title}
             </h3>
             <span className="font-display-alt text-xs text-muted tracking-wide">
@@ -137,7 +137,7 @@ export function ProjectsSection() {
             </span>
           </div>
 
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
+          <p className="mt-2 max-w-3xl text-xs sm:text-sm leading-6 text-muted">
             {current.shortDescription}
           </p>
 
@@ -145,7 +145,7 @@ export function ProjectsSection() {
             {current.technologies.map((tech) => (
               <span
                 key={tech}
-                className="rounded-pill border border-border px-3 py-1 font-display-alt text-[12px] tracking-wide text-muted"
+                className="rounded-pill border border-border px-2.5 sm:px-3 py-0.5 sm:py-1 font-display-alt text-[11px] sm:text-[12px] tracking-wide text-muted"
               >
                 {tech}
               </span>
@@ -155,7 +155,7 @@ export function ProjectsSection() {
           <div className="mt-5 flex items-center justify-between pt-2">
             <Link
               href={`/projects/${current.slug}`}
-              className="inline-flex items-center gap-1.5 font-display-alt text-[14px] tracking-wide text-foreground hover:opacity-80 transition-opacity"
+              className="inline-flex items-center gap-1.5 font-display-alt text-xs sm:text-[14px] tracking-wide text-foreground hover:opacity-80 transition-opacity"
             >
               View details <ArrowRight className="size-4" />
             </Link>

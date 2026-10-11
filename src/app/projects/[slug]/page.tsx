@@ -58,9 +58,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-6 pt-24 md:pt-28 pb-20 space-y-10">
+    <main className="mx-auto max-w-5xl px-4 sm:px-6 pt-20 sm:pt-24 md:pt-28 pb-28 sm:pb-20 space-y-8 sm:space-y-10">
       {/* Navigation Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs font-display-alt tracking-wide text-muted">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-display-alt tracking-wide text-muted">
         <Link href="/projects" className="hover:text-foreground flex items-center gap-1 transition-colors">
           <ArrowLeft className="size-3.5" />
           <span>Projects</span>
@@ -68,11 +68,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <span>/</span>
         <span>{project.category}</span>
         <span>/</span>
-        <span className="text-foreground font-semibold">{project.title}</span>
+        <span className="text-foreground font-semibold truncate max-w-[180px] sm:max-w-none">{project.title}</span>
       </div>
 
       {/* Project Header Banner */}
-      <div className="rounded-card border border-border bg-surface p-6 sm:p-10 shadow-sm space-y-6">
+      <div className="rounded-card border border-border bg-surface p-5 sm:p-8 md:p-10 shadow-sm space-y-5 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center rounded-pill border border-border bg-background px-3 py-1 font-display-alt text-[12px] font-medium uppercase tracking-wide text-foreground">
@@ -87,13 +87,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {/* Project Links */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface px-4 py-2 text-xs font-display-alt font-medium text-foreground transition-all hover:bg-accent hover:text-accent-foreground"
+                className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface px-3.5 sm:px-4 py-2 text-xs font-display-alt font-medium text-foreground transition-all hover:bg-accent hover:text-accent-foreground"
               >
                 <GithubIcon className="size-3.5" />
                 <span>GitHub Source</span>
@@ -105,7 +105,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 href={project.liveUrl || project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-pill bg-accent px-4 py-2 text-xs font-display-alt font-medium text-accent-foreground transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-pill bg-accent px-3.5 sm:px-4 py-2 text-xs font-display-alt font-medium text-accent-foreground transition-opacity hover:opacity-90"
               >
                 <ExternalLink className="size-3.5" />
                 <span>Live Demo</span>
@@ -115,11 +115,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         <div className="space-y-1">
-          <h1 className="font-display text-4xl sm:text-6xl uppercase tracking-tight text-foreground">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-foreground">
             {project.title}
           </h1>
           {project.subtitle && (
-            <p className="font-display-alt text-base sm:text-xl text-muted tracking-wide">
+            <p className="font-display-alt text-sm sm:text-lg md:text-xl text-muted tracking-wide">
               {project.subtitle}
             </p>
           )}
@@ -277,10 +277,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </section>
 
       {/* Bottom Navigation */}
-      <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 font-display-alt text-sm text-muted hover:text-foreground transition-colors"
+          className="inline-flex items-center justify-center sm:justify-start gap-2 font-display-alt text-sm text-muted hover:text-foreground transition-colors"
         >
           <ArrowLeft className="size-4" />
           <span>Return to All Projects</span>

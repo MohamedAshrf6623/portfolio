@@ -16,7 +16,7 @@ export function MobileDock() {
   const isContact = pathname.startsWith('/contact');
 
   return (
-    <div className="dock-outer md:hidden">
+    <nav className="dock-outer md:hidden" aria-label="Mobile Navigation">
       <div className="dock-panel" role="toolbar" aria-label="Mobile Navigation Dock">
         <Link
           href="/"
@@ -31,7 +31,7 @@ export function MobileDock() {
           className={`dock-item ${isHome ? 'is-active' : ''}`}
           aria-label="Home"
         >
-          <Home className="size-4.5" />
+          <Home className="size-4 sm:size-4.5" />
         </Link>
 
         <Link
@@ -39,7 +39,7 @@ export function MobileDock() {
           className={`dock-item ${isProjects ? 'is-active' : ''}`}
           aria-label="Projects"
         >
-          <FolderGit2 className="size-4.5" />
+          <FolderGit2 className="size-4 sm:size-4.5" />
         </Link>
 
         <Link
@@ -47,7 +47,7 @@ export function MobileDock() {
           className={`dock-item ${isContact ? 'is-active' : ''}`}
           aria-label="Contact"
         >
-          <Mail className="size-4.5" />
+          <Mail className="size-4 sm:size-4.5" />
         </Link>
 
         <a
@@ -57,7 +57,7 @@ export function MobileDock() {
           className="dock-item"
           aria-label="CV"
         >
-          <FileDown className="size-4.5" />
+          <FileDown className="size-4 sm:size-4.5" />
         </a>
 
         <button
@@ -66,9 +66,9 @@ export function MobileDock() {
           className="dock-item"
           aria-label="Toggle Theme"
         >
-          {theme === 'dark' ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
+          {theme === 'dark' ? <Sun className="size-4 sm:size-4.5" /> : <Moon className="size-4 sm:size-4.5" />}
         </button>
       </div>
-    </div>
+    </nav>
   );
 }

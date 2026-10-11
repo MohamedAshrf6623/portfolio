@@ -20,22 +20,22 @@ export default function ProjectsPage() {
   });
 
   return (
-    <main className="mx-auto max-w-5xl px-6 pt-24 md:pt-28 pb-20">
-      <h1 className="font-display text-4xl tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl">
+    <main className="mx-auto max-w-5xl px-4 sm:px-6 pt-20 sm:pt-24 md:pt-28 pb-28 sm:pb-20">
+      <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl tracking-tight text-foreground uppercase">
         Projects
       </h1>
-      <p className="mt-3 max-w-xl text-sm sm:text-base leading-6 text-muted">
+      <p className="mt-2 sm:mt-3 max-w-xl text-xs sm:text-base leading-6 text-muted">
         Real software products, search engines, low-level UNIX systems, and backend platforms I engineered. Click any card for architectural deep-dives.
       </p>
 
       {/* Category Filter Pills */}
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div className="mt-6 sm:mt-8 flex flex-wrap gap-2">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setSelectedCategory(cat)}
-            className={`rounded-pill border px-4 py-1.5 text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+            className={`rounded-pill border px-3 sm:px-4 py-1.5 text-xs font-semibold tracking-wide transition-all cursor-pointer ${
               selectedCategory === cat
                 ? 'border-accent bg-accent text-accent-foreground'
                 : 'border-border bg-surface text-muted hover:text-foreground'

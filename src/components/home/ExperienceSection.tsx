@@ -25,9 +25,9 @@ export function ExperienceSection() {
             </div>
 
             {/* Experience Card */}
-            <article className="flex-1 rounded-card border border-border bg-surface p-6 shadow-xs transition-transform duration-200 hover:-translate-y-0.5">
+            <article className="flex-1 rounded-card border border-border bg-surface p-5 sm:p-6 shadow-xs transition-transform duration-200 hover:-translate-y-0.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-xl tracking-wide text-foreground">
+                <h3 className="font-display text-lg sm:text-xl tracking-wide text-foreground">
                   {exp.role}
                 </h3>
                 <span className="inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1 font-display-alt text-[12px] tracking-wide text-muted">

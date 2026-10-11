@@ -373,9 +373,9 @@ export function ScreenshotMockup({
           </div>
 
           <div className="p-3.5 rounded-lg bg-zinc-900/40 border border-zinc-800 text-xs font-mono space-y-1.5">
-            <div className="text-zinc-400 flex items-center justify-between">
-              <span className="text-emerald-400">GET /api/v1/tours/tours-within/400/center/34.111745,-118.113491/unit/mi</span>
-              <span className="text-zinc-500">200 OK</span>
+            <div className="text-zinc-400 flex flex-wrap items-center justify-between gap-1.5">
+              <span className="text-emerald-400 break-all">GET /api/v1/tours/tours-within/400/center/34.111745,-118.113491/unit/mi</span>
+              <span className="text-zinc-500 shrink-0">200 OK</span>
             </div>
             <p className="text-[11px] text-zinc-500">
               Returns filtered tours using spherical geometry and geospatial indexing within 400 miles.
