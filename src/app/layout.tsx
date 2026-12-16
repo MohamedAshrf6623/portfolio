@@ -6,7 +6,7 @@ import { PillNav } from '@/components/common/PillNav';
 import { MobileDock } from '@/components/common/MobileDock';
 import { SocialSidebar } from '@/components/common/SocialSidebar';
 import { Footer } from '@/components/common/Footer';
-import { PERSONAL_INFO, EDUCATION_DATA } from '@/data/profile';
+import { PERSONAL_INFO } from '@/data/profile';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -40,6 +40,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://mohamedashraf-weld.vercel.app'),
   title: `${PERSONAL_INFO.shortName} — Software Engineer`,
   description: `${PERSONAL_INFO.name} is a Software Engineer specializing in backend architectures, distributed real-time platforms, search engines, and UNIX systems.`,
   keywords: [
@@ -56,10 +57,10 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: PERSONAL_INFO.name, url: PERSONAL_INFO.github }],
   creator: PERSONAL_INFO.name,
-  metadataBase: new URL('https://mohamedashraf.me'),
   openGraph: {
     type: 'website',
     locale: 'en_US',
+    url: 'https://mohamedashraf-weld.vercel.app',
     title: `${PERSONAL_INFO.shortName} — Software Engineer`,
     description: 'Software Engineer building distributed systems, real-time architectures, and modern web products.',
     siteName: `${PERSONAL_INFO.shortName} Portfolio`,
